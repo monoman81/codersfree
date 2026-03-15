@@ -9,7 +9,7 @@
                             <button onclick="destroyRequirement({{ $requirement['id'] }})" class="px-2 cursor-pointer hover:text-red-500 transition-colors">
                                 <i class="far fa-trash-alt"></i>
                             </button>
-                            <div class="px-2 cursor-move">
+                            <div class="px-2 cursor-move handle">
                                 <i class="fas fa-bars"></i>
                             </div>
                         </div>
@@ -39,6 +39,7 @@
             const requirements = document.getElementById('requirements');
             new Sortable(requirements, {
                 animation: 150,
+                handle: '.handle',
                 ghostClass: 'blue-background-class',
                 store: {
                     set: sortable => {

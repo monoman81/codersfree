@@ -18,9 +18,14 @@
             'active' => request()->routeIs('instructor.courses.goals')
         ],
         [
-            'name' => 'Requerimientos',
+            'name' => 'Requerimientos del Curso',
             'url' => route('instructor.courses.requirements', $course),
             'active' => request()->routeIs('instructor.courses.requirements')
+        ],
+        [
+            'name' => 'Curriculum',
+            'url' => route('instructor.courses.curriculum', $course),
+            'active' => request()->routeIs('instructor.courses.curriculum')
         ]
     ];
 @endphp

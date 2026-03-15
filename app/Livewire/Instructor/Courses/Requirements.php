@@ -16,6 +16,11 @@ class Requirements extends Component
     #[Validate('required|string|max:255')]
     public $name;
 
+    public function mount(): void
+    {
+        $this->requirements = Requirement::where('course_id', $this->course->id)->orderBy('position', 'asc')->get()->toArray();
+    }
+
     public function store(): void
     {
         $this->validate();
@@ -49,17 +54,17 @@ class Requirements extends Component
         $this->requirements = Requirement::where('course_id', $this->course->id)->orderBy('position', 'asc')->get()->toArray();
     }
 
-    public function sortRequirements(array $data)
+    public function sortRequirements(array $data): void
     {
         foreach ($data as $index => $requirementId) {
             Requirement::find($requirementId)->update([
                 'position' => $index + 1,
             ]);
-            $this->requirements = Requirement::where('course_id', $this->course->id)->orderBy('position', 'asc')->get()->toArray();
         }
+        $this->requirements = Requirement::where('course_id', $this->course->id)->orderBy('position', 'asc')->get()->toArray();
     }
 
-    public function render()
+    public function render(): \Illuminate\Contracts\View\View|\Illuminate\Contracts\View\Factory|\Illuminate\View\View
     {
         return view('livewire.instructor.courses.requirements');
     }

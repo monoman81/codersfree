@@ -117,5 +117,10 @@ class CourseController extends Controller
         return view('instructor.courses.requirements', compact('course'));
     }
 
+    public function curriculum(Course $course)
+    {
+        return view('instructor.courses.curriculum', compact('course'));
+    }
+
 }
 
