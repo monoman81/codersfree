@@ -17,7 +17,8 @@ class CourseController extends Controller
      */
     public function index()
     {
-        $courses = Course::where('user_id', auth()->user()->id)->get();
+        $courses = Course::where('user_id', auth()->user()->id)
+            ->paginate(10);
         return view('instructor.courses.index', compact('courses'));
     }
 

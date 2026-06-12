@@ -5,12 +5,15 @@ namespace App\Models;
 use App\Observers\LessonObserver;
 use Illuminate\Database\Eloquent\Attributes\ObservedBy;
 use Illuminate\Database\Eloquent\Casts\Attribute;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Storage;
 
 #[ObservedBy(LessonObserver::class)]
 class Lesson extends Model
 {
+    use HasFactory;
+
     protected $fillable = [
         'name',
         'slug',
@@ -33,6 +36,11 @@ class Lesson extends Model
         'is_processed' => 'boolean',
     ];
 
+    public function getRouteKeyName(): string
+    {
+        return 'slug';
+    }
+
     public function image(): Attribute
     {
         return new Attribute(
@@ -48,6 +56,13 @@ class Lesson extends Model
     public function section(): \Illuminate\Database\Eloquent\Relations\BelongsTo
     {
         return $this->belongsTo(Section::class);
+    }
+
+    public function users(): \Illuminate\Database\Eloquent\Relations\BelongsToMany
+    {
+        return $this->belongstoMany(User::class, "course_lesson_user")
+            ->withPivot(["course_id", "current", "completed"])
+            ->withTimestamps();
     }
 
 }

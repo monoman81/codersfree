@@ -4,7 +4,6 @@ namespace App\Listeners\VideoUploaded;
 
 use App\Events\VideoUploaded;
 use Illuminate\Contracts\Queue\ShouldQueue;
-use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Support\Facades\Http;
 use ProtoneMedia\LaravelFFMpeg\Support\FFMpeg;
 

@@ -1,4 +1,4 @@
-@if(count($breadcrumb) > 0)
+@if (count($breadcrumb) > 0)
     <nav class="flex mb-4" aria-label="Breadcrumb">
         <ol class="inline-flex items-center space-x-1 md:space-x-2 rtl:space-x-reverse">
             @foreach($breadcrumb as $item)
@@ -14,7 +14,10 @@
                             </svg>
                         @endif
                         @isset($item['url'])
-                            <a href="{{ $item['url'] }}" class="ms-1 text-sm font-medium text-gray-700 hover:text-blue-600 md:ms-2 dark:text-gray-400 dark:hover:text-white">{{ $item['name'] }}</a>
+                            <a href="{{ $item['url'] }}"
+                               class="ms-1 text-sm font-medium text-gray-700 hover:text-blue-600 md:ms-2 dark:text-gray-400 dark:hover:text-white">
+                                {{ $item['name'] }}
+                            </a>
                         @else
                             <span class="ms-1 text-sm font-medium text-gray-500 md:ms-2 dark:text-gray-400">{{ $item['name'] }}</span>
                         @endisset

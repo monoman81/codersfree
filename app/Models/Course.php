@@ -4,11 +4,15 @@ namespace App\Models;
 
 use App\Enums\CourseStatus;
 use Illuminate\Database\Eloquent\Casts\Attribute;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 
 class Course extends Model
 {
+
+    use HasFactory;
     //
     protected $fillable = [
         'title',
@@ -33,6 +37,11 @@ class Course extends Model
         'published_at' => 'datetime',
     ];
 
+    public function getRouteKeyName(): string
+    {
+        return 'slug';
+    }
+
     protected function image(): Attribute
     {
         return new Attribute(
@@ -43,10 +52,34 @@ class Course extends Model
         );
     }
 
+    protected function dataOfAcquisition(): Attribute
+    {
+        return new Attribute(
+            get: function ()
+            {
+                return now()->parse(DB::table('course_user')
+                    ->where('course_id', $this->id)
+                    ->where('user_id', auth()->id())
+                    ->first()
+                    ->created_at);
+            }
+        );
+    }
+
+    protected function rating(): Attribute
+    {
+        return new Attribute(
+            get: function ()
+            {
+                return $this->reviews->count() ? round($this->reviews->avg('rating'), 2) : 0;
+            }
+        );
+    }
+
     //Relations
     public function teacher(): \Illuminate\Database\Eloquent\Relations\BelongsTo
     {
-        return $this->belongsTo(User::class);
+        return $this->belongsTo(User::class, 'user_id');
     }
 
     public function category(): \Illuminate\Database\Eloquent\Relations\BelongsTo
@@ -77,6 +110,17 @@ class Course extends Model
     public function sections(): \Illuminate\Database\Eloquent\Relations\HasMany
     {
         return $this->hasMany(Section::class);
+    }
+
+    public function students(): \Illuminate\Database\Eloquent\Relations\BelongsToMany
+    {
+        return $this->belongsToMany(User::class, 'course_user', 'course_id', 'user_id')
+            ->withTimestamps();
+    }
+
+    public function reviews()
+    {
+        return $this->hasMany(Review::class);
     }
 
 }

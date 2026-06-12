@@ -5,6 +5,7 @@ namespace Database\Seeders;
 use App\Models\User;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\Storage;
 
 class DatabaseSeeder extends Seeder
 {
@@ -17,6 +18,9 @@ class DatabaseSeeder extends Seeder
     {
         // User::factory(10)->create();
 
+        Storage::deleteDirectory('courses');
+        Storage::makeDirectory('courses/images');
+
         User::factory()->create([
             'name' => 'Carlos Ponce',
             'email' => 'crpn81@yahoo.com.mx',
@@ -26,6 +30,10 @@ class DatabaseSeeder extends Seeder
             CategorySeeder::class,
             LevelSeeder::class,
             PriceSeeder::class,
+            CourseSeeder::class,
+            PermissionSeeder::class,
+            RoleSeeder::class
         ]);
+
     }
 }

@@ -80,7 +80,9 @@
                 </li>
             @endforelse
         </ul>
-
+        <div class="mt-8">
+            {{ $courses->links() }}
+        </div>
     </x-container>
 
 </x-instructor-layout>

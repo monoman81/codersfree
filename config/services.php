@@ -39,4 +39,10 @@ return [
         'key' => env('YOUTUBE_API_KEY'),
     ],
 
+    'paypal' => [
+        'client_id' => env('PAYPAL_CLIENT_ID'),
+        'client_secret' => env('PAYPAL_CLIENT_SECRET'),
+        'url' => env('PAYPAL_URL'),
+    ]
+
 ];

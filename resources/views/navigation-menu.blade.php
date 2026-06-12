@@ -1,9 +1,9 @@
 @php
     $links = [
         [
-            'name' => 'Dashboard',
-            'route' => '#',
-            'active' => true
+            'name' => 'Cursos',
+            'route' => route('courses.index'),
+            'active' => request()->routeIs('courses.*')
         ],
     ];
 @endphp
@@ -32,6 +32,18 @@
 
             <div class="hidden sm:flex sm:items-center sm:ms-6">
 
+                <div class="relative"
+                     x-data="{ count: {{ Cart::instance('shopping')->count() }} }"
+                     x-on:cart-updated.window="count = $event.detail[0]"
+                >
+                    <a href="{{ route("cart.index") }}">
+                        <i class="fa-solid fa-cart-shopping text-xl text-gray-600"></i>
+                        <span x-text="count" x-show="count > 0"
+                            class="absolute -top-3 -right-3 inline-flex items-center justify-center w-6 h-6 text-xs font-bold text-blue-100 bg-green-500 rounded-full"
+                        >
+                        </span>
+                    </a>
+                </div>
                 <!-- Settings Dropdown -->
                 <div class="ms-3 relative">
                     @auth
@@ -62,6 +74,18 @@
 
                                 <x-dropdown-link href="{{ route('profile.show') }}">
                                     {{ __('Profile') }}
+                                </x-dropdown-link>
+
+                                <x-dropdown-link href="{{ route('courses.myCourses') }}">
+                                    {{ 'Mis Cursos' }}
+                                </x-dropdown-link>
+
+                                <x-dropdown-link href="{{ route('instructor.courses.index') }}">
+                                    {{ 'Instructor' }}
+                                </x-dropdown-link>
+
+                                <x-dropdown-link href="{{ route('admin.dashboard') }}">
+                                    {{ 'Administrador' }}
                                 </x-dropdown-link>
 
                                 <div class="border-t border-gray-200"></div>
@@ -152,6 +176,10 @@
                     <!-- Account Management -->
                     <x-responsive-nav-link href="{{ route('profile.show') }}" :active="request()->routeIs('profile.show')">
                         {{ __('Profile') }}
+                    </x-responsive-nav-link>
+
+                    <x-responsive-nav-link href="{{ route('courses.myCourses') }}" :active="request()->routeIs('courses.myCourses')">
+                        {{ 'Mis Cursos' }}
                     </x-responsive-nav-link>
 
                     <!-- Authentication -->

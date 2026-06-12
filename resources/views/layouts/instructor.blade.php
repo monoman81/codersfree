@@ -63,8 +63,6 @@
         });
     </script>
 
-
-
     @stack('js')
 
 </body>
