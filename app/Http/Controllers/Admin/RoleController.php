@@ -72,6 +72,17 @@ class RoleController extends Controller
             "name" => "required|unique:roles,name,".$role->id,
             "permissions" => "nullable|array"
         ]);
+        $role->update($data);
+        if (isset($data['permissions']))
+            $role->permissions()->sync($data['permissions']);
+        else
+            $role->permissions()->detach();
+        session()->flash("swal", [
+            "icon" => "success",
+            "title" => "Rol modificado correctamente",
+            "text" => "El rol se ha modificado correctamente"
+        ]);
+        return redirect()->route('admin.roles.edit', compact('role'));
     }
 
     /**
@@ -79,6 +90,11 @@ class RoleController extends Controller
      */
     public function destroy(Role $role)
     {
-        //
+        $role->delete();
+        session()->flash("swal", [
+            "icon" => "success",
+            "title" => "Rol eliminado correctamente",
+        ]);
+        return redirect()->route('admin.roles.index');
     }
 }

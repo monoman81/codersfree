@@ -79,14 +79,17 @@
                                 <x-dropdown-link href="{{ route('courses.myCourses') }}">
                                     {{ 'Mis Cursos' }}
                                 </x-dropdown-link>
+                                @can("manage_courses")
+                                    <x-dropdown-link href="{{ route('instructor.courses.index') }}">
+                                        {{ 'Instructor' }}
+                                    </x-dropdown-link>
+                                @endcan
 
-                                <x-dropdown-link href="{{ route('instructor.courses.index') }}">
-                                    {{ 'Instructor' }}
-                                </x-dropdown-link>
-
-                                <x-dropdown-link href="{{ route('admin.dashboard') }}">
-                                    {{ 'Administrador' }}
-                                </x-dropdown-link>
+                                @can("access_dashboard")
+                                    <x-dropdown-link href="{{ route('admin.dashboard') }}">
+                                        {{ 'Administrador' }}
+                                    </x-dropdown-link>
+                                @endcan
 
                                 <div class="border-t border-gray-200"></div>
 
